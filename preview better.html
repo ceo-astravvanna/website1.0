@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Astravvanna</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+:root{
+--navy:#0b1f33;
+--gold:#c9a24d;
+--light:#f8f9fb;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+background:white;
+color:var(--navy);
+scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:rgba(11,31,51,.55);
+backdrop-filter:blur(8px);
+z-index:1000;
+}
+
+nav img{height:38px}
+
+nav a{
+color:white;
+margin-left:30px;
+text-decoration:none;
+font-size:15px
+}
+
+nav a:hover{color:var(--gold)}
+
+/* HERO */
+
+.hero{
+position:relative;
+height:100vh;
+overflow:hidden
+}
+
+.hero video{
+position:absolute;
+top:50%;
+left:50%;
+min-width:100%;
+min-height:100%;
+transform:translate(-50%,-50%);
+object-fit:cover
+}
+
+.hero::after{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(11,31,51,.75)
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+height:100%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+
+.hero h1{font-size:64px;margin-bottom:15px}
+.hero p{font-size:20px;margin-bottom:35px}
+
+.btn{
+padding:14px 36px;
+border:2px solid white;
+background:transparent;
+color:white;
+cursor:pointer;
+margin:0 10px;
+transition:.3s
+}
+
+.btn:hover{
+background:white;
+color:var(--navy)
+}
+
+/* SECTIONS */
+
+section{
+padding:120px 20px;
+max-width:1200px;
+margin:auto
+}
+
+h2{
+text-align:center;
+font-size:34px;
+margin-bottom:40px
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:40px
+}
+
+/* CARDS */
+
+.card{
+padding:40px;
+border-radius:16px;
+background:white;
+box-shadow:0 15px 40px rgba(0,0,0,.08);
+border-top:4px solid var(--gold);
+transition:.3s
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+/* PRODUCT CAROUSEL */
+
+.carousel{
+overflow:hidden;
+width:100%
+}
+
+.carousel-track{
+display:flex;
+gap:20px;
+animation:scrollProducts 35s linear infinite
+}
+
+.product-box{
+min-width:200px;
+height:200px;
+background:#f4f4f4;
+border-radius:14px;
+display:flex;
+align-items:center;
+justify-content:center;
+transition:.3s
+}
+
+.product-box:hover{
+transform:scale(1.08);
+box-shadow:0 10px 25px rgba(0,0,0,.2)
+}
+
+@keyframes scrollProducts{
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+}
+
+/* CALCULATOR */
+
+.calculator{
+background:rgba(201,162,77,.15);
+border:2px solid var(--gold);
+border-radius:20px;
+padding:40px;
+text-align:center
+}
+
+.calculator input{
+padding:12px;
+width:120px;
+margin:10px;
+border:1px solid #ccc;
+border-radius:6px
+}
+
+/* PAYMENT */
+
+.flip{perspective:1000px}
+
+.flip-inner{
+position:relative;
+width:100%;
+height:250px;
+transition:transform .8s;
+transform-style:preserve-3d
+}
+
+.flip:hover .flip-inner{
+transform:rotateY(180deg)
+}
+
+.flip-front,.flip-back{
+position:absolute;
+inset:0;
+backface-visibility:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+border-radius:16px;
+padding:20px;
+box-shadow:0 15px 40px rgba(0,0,0,.08)
+}
+
+.flip-front{
+background:white;
+border-top:4px solid var(--gold)
+}
+
+.flip-back{
+background:var(--navy);
+color:white;
+transform:rotateY(180deg)
+}
+
+.payment-row{
+display:flex;
+gap:20px
+}
+
+.paybox{
+background:var(--gold);
+color:white;
+padding:15px;
+border-radius:10px;
+min-width:200px;
+text-align:center
+}
+
+/* FORM */
+
+form{
+max-width:600px;
+margin:auto;
+display:grid;
+gap:20px
+}
+
+input,textarea{
+padding:14px;
+border:1px solid #ccc;
+border-radius:6px
+}
+
+/* MAP */
+
+.map{
+border-radius:16px;
+overflow:hidden;
+height:400px
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25D366;
+color:white;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+text-decoration:none;
+box-shadow:0 8px 20px rgba(0,0,0,.3);
+z-index:999;
+}
+
+/* FOOTER */
+
+footer{
+background:var(--navy);
+color:white;
+text-align:center;
+padding:60px 20px
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<img src="astravvanna logo.png">
+<div>
+<a href="#supply">Supply</a>
+<a href="#calculator">Calculator</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<div class="hero">
+<video autoplay muted loop playsinline>
+<source src="astravvanna video.mp4" type="video/mp4">
+</video>
+
+<div class="hero-content">
+<h1>Astravvanna</h1>
+<p>Precision without guesswork</p>
+<button class="btn" onclick="document.getElementById('contact').scrollIntoView()">Request Quote</button>
+</div>
+</div>
+
+<section id="supply">
+
+<h2>What We Supply</h2>
+
+<div class="grid">
+
+<div class="card">Steel & Structural Materials</div>
+<div class="card">Cement & Building Materials</div>
+<div class="card">Construction Machinery</div>
+<div class="card">Professional Tools & Equipment</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Products</h2>
+
+<div class="carousel">
+
+<div class="carousel-track">
+
+<div class="product-box">Product</div>
+<div class="product-box">Product</div>
+<div class="product-box">Product</div>
+<div class="product-box">Product</div>
+<div class="product-box">Product</div>
+<div class="product-box">Product</div>
+<div class="product-box">Product</div>
+<div class="product-box">Product</div>
+<div class="product-box">Product</div>
+<div class="product-box">Product</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="calculator">
+
+<h2>Material Calculator</h2>
+
+<div class="calculator">
+
+<input id="length" placeholder="Length">
+<input id="width" placeholder="Width">
+<input id="height" placeholder="Height">
+
+<br>
+
+<button onclick="calc()">Calculate</button>
+
+<p id="result"></p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Payment Options</h2>
+
+<div class="grid">
+
+<div class="flip">
+
+<div class="flip-inner">
+
+<div class="flip-front">
+Payment Options
+</div>
+
+<div class="flip-back">
+
+<div class="payment-row">
+
+<div class="paybox">
+CRDB BANK<br>
+1020 1521 2126
+</div>
+
+<div class="paybox">
+LIPA NAMBA CRDB<br>
+1110 87 57 6
+</div>
+
+<div class="paybox">
+LIPA NAMBA VODA<br>
+35 23 38 39
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Pro Center</h2>
+
+<div class="card">
+Support for contractors and large buyers requiring consistent material supply.
+</div>
+
+</section>
+
+<section>
+
+<h2>Resources & Learning</h2>
+
+<div class="grid">
+
+<div class="card">Estimating Cement Quantities</div>
+<div class="card">Steel Reinforcement Basics</div>
+<div class="card">Choosing Construction Tools</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Trust Signals</h2>
+
+<div class="grid">
+
+<div class="card">Tax Certificate</div>
+<div class="card">Business License</div>
+<div class="card">BRELA Registration</div>
+<div class="card">Registry Extract</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Our Location</h2>
+
+<div class="map">
+
+<iframe
+width="100%"
+height="100%"
+frameborder="0"
+style="border:0"
+src="https://maps.google.com/maps?q=Moshi%20Urban%20Tanzania&t=&z=13&ie=UTF8&iwloc=&output=embed"
+allowfullscreen>
+</iframe>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2>Request a Quote</h2>
+
+<form>
+
+<input placeholder="Your Name">
+
+<input placeholder="Email Address">
+
+<textarea rows="5" placeholder="Materials needed"></textarea>
+
+<button class="btn" style="border-color:var(--navy);color:var(--navy)">Send</button>
+
+</form>
+
+</section>
+
+<footer>
+
+<p><strong>Astravvanna</strong></p>
+<p>Precision without guesswork</p>
+<p>Moshi Urban, Ghala Road</p>
+<p>+255 749 410 189</p>
+
+</footer>
+
+<a href="https://wa.me/255749410189" class="whatsapp" target="_blank">💬</a>
+
+<script>
+
+function calc(){
+
+let l=parseFloat(document.getElementById("length").value)||0
+let w=parseFloat(document.getElementById("width").value)||0
+let h=parseFloat(document.getElementById("height").value)||0
+
+let volume=l*w*h
+let cement=volume*7
+
+document.getElementById("result").innerHTML=
+"Volume: "+volume.toFixed(2)+" m³<br>"+
+"Cement Bags: "+Math.ceil(cement)
+
+}
+
+</script>
+
+</body>
+</html>
