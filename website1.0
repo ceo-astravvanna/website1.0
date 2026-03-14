@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Astravvanna</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+font-family:Segoe UI,Roboto,sans-serif;
+margin:0;
+background:#0b1f33;
+color:white;
+}
+
+header{
+text-align:center;
+padding:120px 20px;
+background:#142c47;
+}
+
+header h1{
+font-size:48px;
+margin-bottom:10px;
+}
+
+header p{
+font-size:20px;
+color:#c9a24d;
+}
+
+section{
+padding:80px 20px;
+max-width:1100px;
+margin:auto;
+}
+
+h2{
+text-align:center;
+margin-bottom:40px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:30px;
+}
+
+.card{
+background:#142c47;
+padding:30px;
+border-radius:10px;
+border:1px solid #c9a24d;
+}
+
+.calculator{
+background:#142c47;
+padding:40px;
+border-radius:10px;
+}
+
+.tabs{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:20px;
+}
+
+.tab{
+padding:10px 16px;
+border:2px solid #c9a24d;
+color:#c9a24d;
+background:transparent;
+cursor:pointer;
+border-radius:6px;
+}
+
+.tab.active{
+background:#c9a24d;
+color:#0b1f33;
+}
+
+.section{display:none}
+.section.active{display:block}
+
+input,select{
+padding:12px;
+margin:6px;
+border-radius:6px;
+border:2px solid #c9a24d;
+background:#0b1f33;
+color:white;
+}
+
+button{
+padding:12px 18px;
+border:none;
+background:#c9a24d;
+border-radius:6px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.results{
+margin-top:15px;
+padding:15px;
+border:1px solid #c9a24d;
+border-radius:6px;
+}
+
+footer{
+background:#142c47;
+text-align:center;
+padding:40px;
+margin-top:60px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>Astravvanna</h1>
+
+<p>Precision without guesswork</p>
+
+</header>
+
+<section>
+
+<h2>What We Supply</h2>
+
+<div class="grid">
+
+<div class="card">Steel & Structural Materials</div>
+
+<div class="card">Cement & Building Materials</div>
+
+<div class="card">Construction Machinery</div>
+
+<div class="card">Professional Tools</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Mission & Vision</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Mission</h3>
+
+<p>Provide exceptional construction supply services while prioritizing knowledge and professional support for our clients.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Vision</h3>
+
+<p>To contribute to a future where Tanzania develops residential and commercial buildings comparable to world-class cities.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Construction Calculator</h2>
+
+<div class="calculator">
+
+<div class="tabs">
+
+<button class="tab active" onclick="switchTab('rebar')">Rebar</button>
+
+<button class="tab" onclick="switchTab('concrete')">Concrete</button>
+
+<button class="tab" onclick="switchTab('column')">Column</button>
+
+</div>
+
+<div id="rebar" class="section active">
+
+<input id="rebarSize" placeholder="Rebar size (mm)">
+<input id="barLength" placeholder="Length (m)">
+<input id="barCount" placeholder="Number of bars">
+
+<button onclick="calcRebar()">Calculate</button>
+
+<div id="rebarResult" class="results"></div>
+
+</div>
+
+<div id="concrete" class="section">
+
+<input id="cLength" placeholder="Length (m)">
+<input id="cWidth" placeholder="Width (m)">
+<input id="cDepth" placeholder="Thickness (m)">
+
+<button onclick="calcConcrete()">Calculate</button>
+
+<div id="concreteResult" class="results"></div>
+
+</div>
+
+<div id="column" class="section">
+
+<input id="colH" placeholder="Height (m)">
+<input id="colW" placeholder="Width (m)">
+<input id="colD" placeholder="Depth (m)">
+<input id="colN" placeholder="Number of columns">
+
+<button onclick="calcColumn()">Calculate</button>
+
+<div id="columnResult" class="results"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Contact</h2>
+
+<p style="text-align:center">
+
+📍 Moshi Urban, Ghala Road<br>
+📞 +255 749 410 189<br>
+✉️ astravvanna@gmail.com
+
+</p>
+
+</section>
+
+<footer>
+
+<p><strong>Astravvanna</strong></p>
+
+<p>Precision without guesswork</p>
+
+</footer>
+
+<script>
+
+function switchTab(tab){
+
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"))
+
+document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"))
+
+document.getElementById(tab).classList.add("active")
+
+event.target.classList.add("active")
+
+}
+
+function calcRebar(){
+
+let d=rebarSize.value
+
+let L=barLength.value
+
+let n=barCount.value
+
+let wpm=(d*d)/162
+
+let total=wpm*L*n
+
+rebarResult.innerHTML="Steel weight: "+total.toFixed(2)+" kg"
+
+}
+
+function calcConcrete(){
+
+let L=cLength.value
+
+let W=cWidth.value
+
+let D=cDepth.value
+
+let volume=L*W*D
+
+let cement=Math.ceil(volume*7)
+
+concreteResult.innerHTML=
+
+"Volume: "+volume.toFixed(2)+" m³<br>Cement Bags: "+cement
+
+}
+
+function calcColumn(){
+
+let H=colH.value
+
+let W=colW.value
+
+let D=colD.value
+
+let N=colN.value
+
+let volume=H*W*D*N
+
+let cement=Math.ceil(volume*7)
+
+columnResult.innerHTML=
+
+"Volume: "+volume.toFixed(2)+" m³<br>Cement Bags: "+cement
+
+}
+
+</script>
+
+</body>
+</html>
